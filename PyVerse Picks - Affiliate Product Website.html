@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PyVerse Picks | Discover. Explore. Build.</title>
+  <meta name="description" content="Discover handpicked electronics, robotics components, Arduino boards, sensors, DIY kits, and useful technology essentials curated by PyVerse – Learn. Build. Innovate.">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Fraunces for a warm, editorial shopping aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & RESET
+       Sky-Blue Glassy Theme:
+       - Background: Soft Sky Gradient (#E0F2FE -> #F0F9FF -> #BAE6FD)
+       - Primary: Sky Blue (#0284C7)
+       - Accent: Bright Azure (#38BDF8)
+       - Cards: Frosted Glass (rgba(255, 255, 255, 0.58) + blur)
+       - Text: Deep Slate (#0F172A)
+    ===================================================================== */
+    :root {
+      --bg-cream: #F0F9FF;
+      --bg-subtle: rgba(224, 242, 254, 0.55);
+      --primary: #0284C7;
+      --primary-hover: #0369A1;
+      --accent: #38BDF8;
+      --accent-dark: #0EA5E9;
+      --card-bg: rgba(255, 255, 255, 0.58);
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-soft: rgba(255, 255, 255, 0.72);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 8px 24px rgba(2, 132, 199, 0.08);
+      --shadow-md: 0 14px 36px rgba(2, 132, 199, 0.14);
+      --shadow-hover: 0 20px 44px rgba(2, 132, 199, 0.2);
+      --glass-blur: blur(14px);
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        linear-gradient(160deg, rgba(224, 242, 254, 0.72) 0%, rgba(240, 249, 255, 0.78) 45%, rgba(219, 234, 254, 0.75) 100%),
+        /* Replace the URL below with your own background image if desired */
+        url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80') center / cover no-repeat fixed;
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: 'Fraunces', Georgia, serif;
+      color: var(--text-main);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(240, 249, 255, 0.75);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid var(--border-soft);
+      box-shadow: 0 4px 20px rgba(2, 132, 199, 0.08);
+      padding: 14px 0;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #FFFFFF;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .brand-tagline {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Pure CSS Mobile Menu Toggle */
+    .nav-toggle {
+      display: none;
+    }
+
+    .nav-toggle-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background-color: var(--card-bg);
+      color: var(--primary);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .nav-toggle:checked ~ .nav-links {
+      display: flex;
+    }
+
+    .nav-links a {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .nav-links a:hover {
+      background-color: var(--bg-subtle);
+      color: var(--primary);
+    }
+
+    .nav-links .nav-yt {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    .nav-links .nav-yt:hover {
+      background-color: var(--primary-hover);
+      color: #FFFFFF;
+    }
+
+    @media (min-width: 768px) {
+      .nav-toggle-label {
+        display: none;
+      }
+
+      .nav-links {
+        display: flex;
+        width: auto;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        padding-top: 0;
+        border-top: none;
+      }
+
+      .nav-links a {
+        padding: 8px 14px;
+      }
+    }
+
+    /* =====================================================================
+       HERO SECTION (Editorial & Minimal)
+    ===================================================================== */
+    .hero {
+      padding: 36px 0 44px;
+    }
+
+    .hero-card {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 40px 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: rgba(244, 162, 97, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(244, 162, 97, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      color: #FFFFFF;
+      font-size: clamp(2rem, 4.2vw, 3.25rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-desc {
+      color: #E3EAE6;
+      font-size: 1.04rem;
+      max-width: 540px;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.88) 0%, rgba(14, 165, 233, 0.78) 100%);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 36px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      color: #FFFFFF;
+      font-size: clamp(1.9rem, 4vw, 3.1rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      color: #E0F2FE;
+      font-size: 1.02rem;
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-accent {
+      background-color: #FFFFFF;
+      color: var(--primary);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+    }
+
+    .btn-accent:hover {
+      background-color: #F0F9FF;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-light {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-outline-light:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+      border-color: #FFFFFF;
+    }
+
+    .hero-visual {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .hero-stat-box {
+      background-color: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-md);
+      padding: 20px 16px;
+    }
+
+    .hero-stat-num {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .hero-stat-label {
+      font-size: 0.85rem;
+      color: #E0F2FE;
+      font-weight: 500;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        padding: 48px 0 60px;
+      }
+
+      .hero-card {
+        grid-template-columns: 1.35fr 1fr;
+        padding: 56px 52px;
+      }
+    }
+
+    /* =====================================================================
+       SECTION HEADERS
+    ===================================================================== */
+    .section {
+      padding: 48px 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .section-eyebrow {
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* =====================================================================
+       SEARCH BAR (Glassy)
+    ===================================================================== */
+    .search-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      margin-top: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-soft);
+      background-color: rgba(255, 255, 255, 0.75);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--primary);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .no-results {
+      display: none;
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 68px 0;
+      }
+
+      .section-header-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+
+      .search-wrap {
+        margin-top: 0;
+      }
+    }
+
+    /* =====================================================================
+       CATEGORY SECTION
+    ===================================================================== */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .category-card {
+      background-color: var(--card-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .category-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .category-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: rgba(56, 189, 248, 0.18);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .category-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .category-count {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    @media (min-width: 768px) {
+      .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .category-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    /* =====================================================================
+       PRODUCT GRID & CARDS
+       Mobile: 2 columns
+       Tablet: 3 columns
+       Desktop: 4 columns
+    ===================================================================== */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .product-grid {
+        gap: 18px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+    }
+
+    .product-card {
+      background-color: var(--card-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(56, 189, 248, 0.75);
+    }
+
+    .product-image-wrap {
+      position: relative;
+      background-color: rgba(224, 242, 254, 0.65);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .product-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .product-image-wrap img {
+      transform: scale(1.04);
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(2, 132, 199, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+    }
+
+    .product-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    @media (min-width: 640px) {
+      .product-body {
+        padding: 16px;
+      }
+    }
+
+    .product-category {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .product-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .product-title {
+        font-size: 1.04rem;
+      }
+    }
+
+    .product-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+      flex-grow: 1;
+    }
+
+    @media (min-width: 640px) {
+      .product-desc {
+        font-size: 0.86rem;
+      }
+    }
+
+    .product-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 14px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .product-btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    @media (min-width: 640px) {
+      .product-btn {
+        padding: 11px 16px;
+        font-size: 0.88rem;
+      }
+    }
+
+    /* =====================================================================
+       FEATURED SECTION TINT
+    ===================================================================== */
+    .featured-band {
+      background-color: var(--bg-subtle);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    /* =====================================================================
+       ABOUT PYVERSE SECTION
+    ===================================================================== */
+    .about-card {
+      background-color: var(--card-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .about-card {
+        grid-template-columns: 1.4fr 1fr;
+        padding: 44px 48px;
+      }
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-top: 12px;
+      font-size: 0.98rem;
+    }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .about-pill {
+      background-color: rgba(255, 255, 255, 0.55);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .about-pill strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .about-pill span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       FOOTER
+    ===================================================================== */
+    .site-footer {
+      background: linear-gradient(135deg, rgba(3, 105, 161, 0.92) 0%, rgba(2, 132, 199, 0.88) 100%);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-top: 1px solid rgba(255, 255, 255, 0.28);
+      color: #E0F2FE;
+      padding: 48px 0 32px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr;
+      }
+    }
+
+    .footer-brand {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.4rem;
+      color: #FFFFFF;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .footer-heading {
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .disclosure-box {
+      margin-top: 24px;
+      background-color: rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.82rem;
+      color: #D5E0DB;
+      line-height: 1.5;
+    }
+
+    .footer-bottom {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: #BAE6FD;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================
+       NAVIGATION BAR
+  =================================================================== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#top" class="brand-link" aria-label="PyVerse Picks Home">
+        <div class="brand-mark">P</div>
+        <div class="brand-text">
+          <span class="brand-name">PyVerse Picks</span>
+          <span class="brand-tagline">Learn. Build. Innovate.</span>
+        </div>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+      <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">&#9776;</label>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#categories">Categories</a>
+        <a href="#featured">Featured</a>
+        <a href="#products">All Products</a>
+        <a href="#about">About</a>
+        <!-- Replace # with your actual YouTube channel URL -->
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="nav-yt">YouTube Channel ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================================================================
+         HERO SECTION
+    =================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <span class="hero-badge">PyVerse Picks &bull; Discover. Explore. Build.</span>
+            <h1 class="hero-title">Find the Tools to Build Something Amazing.</h1>
+            <p class="hero-desc">
+              Discover handpicked electronics, robotics components, DIY kits and useful technology essentials.
+            </p>
+            <div class="hero-actions">
+              <a href="#products" class="btn btn-accent">Browse All Products</a>
+              <a href="#featured" class="btn btn-outline-light">View Featured Picks</a>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-stat-box">
+              <div class="hero-stat-num">17</div>
+              <div class="hero-stat-label">Curated Components</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="hero-stat-num">5</div>
+              <div class="hero-stat-label">Build Categories</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="hero-stat-num">DIY</div>
+              <div class="hero-stat-label">Maker Ready</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="hero-stat-num">100%</div>
+              <div class="hero-stat-label">Project Focused</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CATEGORIES SECTION
+    =================================================================== -->
+    <section id="categories" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Explore By Type</span>
+          <h2 class="section-title">Shop by Category</h2>
+        </div>
+
+        <div class="category-grid">
+          <a href="#products" class="category-card">
+            <div class="category-icon" aria-hidden="true">&#9881;</div>
+            <div class="category-name">Arduino &amp; Microcontrollers</div>
+            <div class="category-count">Boards &amp; Controllers</div>
+          </a>
+
+          <a href="#products" class="category-card">
+            <div class="category-icon" aria-hidden="true">&#9673;</div>
+            <div class="category-name">Sensors &amp; Modules</div>
+            <div class="category-count">Detection &amp; Measurement</div>
+          </a>
+
+          <a href="#products" class="category-card">
+            <div class="category-icon" aria-hidden="true">&#9889;</div>
+            <div class="category-name">Electronic Components</div>
+            <div class="category-count">LEDs, Buzzers &amp; Displays</div>
+          </a>
+
+          <a href="#products" class="category-card">
+            <div class="category-icon" aria-hidden="true">&#9654;</div>
+            <div class="category-name">Robotics &amp; DIY Kits</div>
+            <div class="category-count">Motors, Pumps &amp; Drivers</div>
+          </a>
+
+          <a href="#products" class="category-card">
+            <div class="category-icon" aria-hidden="true">&#9998;</div>
+            <div class="category-name">Tools &amp; Accessories</div>
+            <div class="category-count">Breadboards &amp; Wires</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FEATURED PRODUCTS SECTION
+         Highlighted: Arduino Nano, Arduino Uno, ESP32, HC-SR04 Ultrasonic Sensor
+    =================================================================== -->
+    <section id="featured" class="section featured-band">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Top Recommendations</span>
+          <h2 class="section-title">Featured Products</h2>
+          <p class="section-subtitle">Essential boards and sensors featured frequently in PyVerse DIY projects.</p>
+        </div>
+
+        <div class="product-grid">
+
+          <!-- FEATURED PRODUCT 1: Arduino Nano -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span class="featured-badge">Featured</span>
+              <img src="1000130108.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=Arduino+Nano';" alt="Arduino Nano" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Arduino &amp; Microcontrollers</span>
+              <h3 class="product-title">Arduino Nano</h3>
+              <p class="product-desc">Compact, breadboard-friendly microcontroller board ideal for space-saving DIY electronics projects.</p>
+              <a href="https://link.amazon/B0id0QNrK" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END FEATURED PRODUCT 1 -->
+
+          <!-- FEATURED PRODUCT 2: Arduino Uno -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span class="featured-badge">Featured</span>
+              <img src="1000130392.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=Arduino+Uno';" alt="Arduino Uno" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Arduino &amp; Microcontrollers</span>
+              <h3 class="product-title">Arduino Uno</h3>
+              <p class="product-desc">Beginner-friendly development board widely used for learning electronics, coding, and prototyping.</p>
+              <a href="https://link.amazon/B04mRfTnU" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END FEATURED PRODUCT 2 -->
+
+          <!-- FEATURED PRODUCT 3: ESP32 Development Board -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span class="featured-badge">Featured</span>
+              <img src="1000130391.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=ESP32+Board';" alt="ESP32 Development Board" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Arduino &amp; Microcontrollers</span>
+              <h3 class="product-title">ESP32 Development Board</h3>
+              <p class="product-desc">Versatile wireless development board suited for connected projects and smart automation builds.</p>
+              <a href="https://link.amazon/B0gvgxDpe" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END FEATURED PRODUCT 3 -->
+
+          <!-- FEATURED PRODUCT 4: HC-SR04 Ultrasonic Sensor -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span class="featured-badge">Featured</span>
+              <img src="1000130381.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=HC-SR04+Sensor';" alt="HC-SR04 Ultrasonic Sensor" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Sensors &amp; Modules</span>
+              <h3 class="product-title">HC-SR04 Ultrasonic Sensor</h3>
+              <p class="product-desc">Distance measuring sensor module commonly used in obstacle-avoiding robots and smart devices.</p>
+              <a href="https://link.amazon/B0dNZh9k1" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END FEATURED PRODUCT 4 -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ALL PRODUCTS SECTION (17 PRODUCTS)
+         HOW TO ADD A NEW PRODUCT:
+         1. Copy any block between START PRODUCT and END PRODUCT comments.
+         2. Paste it inside the <div class="product-grid"> below.
+         3. Update the image URL, alt text, category, product title,
+            short description, and Amazon affiliate link.
+    =================================================================== -->
+    <section id="products" class="section">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-eyebrow">Complete Collection</span>
+            <h2 class="section-title">All Products</h2>
+            <p class="section-subtitle">Click "Buy Now ↗" to view current availability and purchase on Amazon.</p>
+          </div>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">&#128269;</span>
+            <input type="search" id="productSearch" class="search-input" placeholder="Search products (e.g. Arduino, sensor)..." aria-label="Search products">
+          </div>
+        </div>
+
+        <div class="product-grid" id="allProductsGrid">
+          <div class="no-results" id="noResults">No products found matching your search.</div>
+
+          <!-- START PRODUCT 1: Arduino Nano -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span class="featured-badge">Featured</span>
+              <img src="1000130108.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=Arduino+Nano';" alt="Arduino Nano" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Arduino &amp; Microcontrollers</span>
+              <h3 class="product-title">Arduino Nano</h3>
+              <p class="product-desc">Compact, breadboard-friendly microcontroller board ideal for space-saving DIY electronics projects.</p>
+              <a href="https://link.amazon/B0id0QNrK" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END PRODUCT 1 -->
+
+          <!-- START PRODUCT 2: Arduino Uno -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span class="featured-badge">Featured</span>
+              <img src="1000130392.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=Arduino+Uno';" alt="Arduino Uno" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Arduino &amp; Microcontrollers</span>
+              <h3 class="product-title">Arduino Uno</h3>
+              <p class="product-desc">Beginner-friendly development board widely used for learning electronics, coding, and prototyping.</p>
+              <a href="https://link.amazon/B04mRfTnU" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END PRODUCT 2 -->
+
+          <!-- START PRODUCT 3: ESP32 Development Board -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span class="featured-badge">Featured</span>
+              <img src="1000130391.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=ESP32+Board';" alt="ESP32 Development Board" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Arduino &amp; Microcontrollers</span>
+              <h3 class="product-title">ESP32 Development Board</h3>
+              <p class="product-desc">Versatile wireless development board suited for connected projects and smart automation builds.</p>
+              <a href="https://link.amazon/B0gvgxDpe" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END PRODUCT 3 -->
+
+          <!-- START PRODUCT 4: 840-Point Breadboard -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="1000130387.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=840-Point+Breadboard';" alt="840-Point Breadboard" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Tools &amp; Accessories</span>
+              <h3 class="product-title">840-Point Breadboard</h3>
+              <p class="product-desc">Full-size solderless prototyping board for building and testing larger circuits with ease.</p>
+              <a href="https://link.amazon/B05rN764K" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END PRODUCT 4 -->
+
+          <!-- START PRODUCT 5: 400-Point Breadboard -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="1000130390.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=400-Point+Breadboard';" alt="400-Point Breadboard" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Tools &amp; Accessories</span>
+              <h3 class="product-title">400-Point Breadboard</h3>
+              <p class="product-desc">Compact half-size solderless breadboard suitable for quick experiments and portable prototypes.</p>
+              <a href="https://link.amazon/B06P290vK" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END PRODUCT 5 -->
+
+          <!-- START PRODUCT 6: Buzzer Module (without switch) -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="1000130383.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=Buzzer+Module';" alt="Buzzer Module without switch" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Electronic Components</span>
+              <h3 class="product-title">Buzzer Module (without switch)</h3>
+              <p class="product-desc">Simple audio alert module for adding sound feedback and alarms to microcontroller projects.</p>
+              <a href="https://link.amazon/B088SsdIv" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END PRODUCT 6 -->
+
+          <!-- START PRODUCT 7: 5V Mini Buzzer – 5 Pieces -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="1000130386.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=5V+Mini+Buzzer';" alt="5V Mini Buzzer 5 Pieces" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Electronic Components</span>
+              <h3 class="product-title">5V Mini Buzzer – 5 Pieces</h3>
+              <p class="product-desc">Pack of five compact 5V buzzers great for school experiments, alerts, and breadboard builds.</p>
+              <a href="https://link.amazon/B00t2jxKB" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END PRODUCT 7 -->
+
+          <!-- START PRODUCT 8: IR Sensor Module -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="1000130382.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=IR+Sensor+Module';" alt="IR Sensor Module" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Sensors &amp; Modules</span>
+              <h3 class="product-title">IR Sensor Module</h3>
+              <p class="product-desc">Infrared obstacle detection module often used in line-following cars and proximity projects.</p>
+              <a href="https://link.amazon/B0gFIXD7J" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END PRODUCT 8 -->
+
+          <!-- START PRODUCT 9: HC-SR04 Ultrasonic Sensor -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span class="featured-badge">Featured</span>
+              <img src="1000130381.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=HC-SR04+Sensor';" alt="HC-SR04 Ultrasonic Sensor" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Sensors &amp; Modules</span>
+              <h3 class="product-title">HC-SR04 Ultrasonic Sensor</h3>
+              <p class="product-desc">Distance measuring sensor module commonly used in obstacle-avoiding robots and smart devices.</p>
+              <a href="https://link.amazon/B0dNZh9k1" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END PRODUCT 9 -->
+
+          <!-- START PRODUCT 10: Jumper Wires -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="1000130380.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=Jumper+Wires';" alt="Jumper Wires" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Tools &amp; Accessories</span>
+              <h3 class="product-title">Jumper Wires</h3>
+              <p class="product-desc">Flexible connecting wires essential for linking boards, sensors, and breadboard circuits.</p>
+              <a href="https://link.amazon/B06gfiY8n" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END PRODUCT 10 -->
+
+          <!-- START PRODUCT 11: LCD Display -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="1000130376.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=LCD+Display';" alt="LCD Display" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Electronic Components</span>
+              <h3 class="product-title">LCD Display</h3>
+              <p class="product-desc">Clear character display module for showing sensor readings, status messages, and menus.</p>
+              <a href="https://link.amazon/B0acwMeEf" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END PRODUCT 11 -->
+
+          <!-- START PRODUCT 12: LED -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="1000130375.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=LED+Pack';" alt="LED" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Electronic Components</span>
+              <h3 class="product-title">LED</h3>
+              <p class="product-desc">Light-emitting diodes useful for indicators, beginner blinking circuits, and visual signals.</p>
+              <a href="https://link.amazon/B02R5Pejw" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END PRODUCT 12 -->
+
+          <!-- START PRODUCT 13: Servo Motor -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="1000130374.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=Servo+Motor';" alt="Servo Motor" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Robotics &amp; DIY Kits</span>
+              <h3 class="product-title">Servo Motor</h3>
+              <p class="product-desc">Controllable rotary actuator for robotic arms, steering mechanisms, and moving DIY projects.</p>
+              <a href="https://link.amazon/B0cRde5Mk" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END PRODUCT 13 -->
+
+          <!-- START PRODUCT 14: 5V Water Pump -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="https://placehold.co/600x450/E0F2FE/0284C7?text=5V+Water+Pump" alt="5V Water Pump" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Robotics &amp; DIY Kits</span>
+              <h3 class="product-title">5V Water Pump</h3>
+              <p class="product-desc">Small 5V submersible pump designed for automatic plant watering and mini fluid projects.</p>
+              <a href="https://link.amazon/B0a3o3lTl" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END PRODUCT 14 -->
+
+          <!-- START PRODUCT 15: DHT11 Temperature & Humidity Sensor -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="1000130370.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=DHT11+Sensor';" alt="DHT11 Temperature and Humidity Sensor" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Sensors &amp; Modules</span>
+              <h3 class="product-title">DHT11 Temperature &amp; Humidity Sensor</h3>
+              <p class="product-desc">Basic digital sensor module for measuring ambient temperature and humidity in weather builds.</p>
+              <a href="https://link.amazon/B0ebmrHKH" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END PRODUCT 15 -->
+
+          <!-- START PRODUCT 16: Flame Sensor Module -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="1000130369.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=Flame+Sensor';" alt="Flame Sensor Module" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Sensors &amp; Modules</span>
+              <h3 class="product-title">Flame Sensor Module</h3>
+              <p class="product-desc">Detection module built for fire alarm demonstrations and safety-oriented electronics projects.</p>
+              <a href="https://link.amazon/B0fpA0cZK" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END PRODUCT 16 -->
+
+          <!-- START PRODUCT 17: L298N Motor Driver -->
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="1000130365.png" onerror="this.onerror=null;this.src='https://placehold.co/600x450/E0F2FE/0284C7?text=L298N+Motor+Driver';" alt="L298N Motor Driver" loading="lazy">
+            </div>
+            <div class="product-body">
+              <span class="product-category">Robotics &amp; DIY Kits</span>
+              <h3 class="product-title">L298N Motor Driver</h3>
+              <p class="product-desc">Motor driver module used to control DC motor speed and direction in wheeled robot projects.</p>
+              <a href="https://link.amazon/B0gUQQEMI" target="_blank" rel="noopener noreferrer nofollow" class="product-btn">Buy Now ↗</a>
+            </div>
+          </article>
+          <!-- END PRODUCT 17 -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ABOUT PYVERSE SECTION
+    =================================================================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-card">
+          <div class="about-text">
+            <span class="section-eyebrow">About the Creator</span>
+            <h2 class="section-title">About PyVerse</h2>
+            <p>
+              <strong>PyVerse – Learn. Build. Innovate.</strong> is a YouTube channel dedicated to making electronics, coding, and DIY robotics approachable for students, beginners, and curious makers.
+            </p>
+            <p>
+              PyVerse Picks gathers the exact microcontrollers, sensors, and everyday components used across our tutorials so you can spend less time searching and more time building.
+            </p>
+          </div>
+
+          <div class="about-highlights">
+            <div class="about-pill">
+              <strong>Learn</strong>
+              <span>Step-by-step project tutorials and beginner guides.</span>
+            </div>
+            <div class="about-pill">
+              <strong>Build</strong>
+              <span>Hands-on circuits with practical, accessible parts.</span>
+            </div>
+            <div class="about-pill">
+              <strong>Innovate</strong>
+              <span>Turn simple components into creative real-world solutions.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       FOOTER & AFFILIATE DISCLOSURE
+  =================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">PyVerse Picks</div>
+          <p>Discover. Explore. Build. Handpicked electronics and robotics essentials curated for the PyVerse community.</p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#featured">Featured Products</a></li>
+            <li><a href="#products">All Products</a></li>
+            <li><a href="#about">About PyVerse</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Connect</div>
+          <ul class="footer-links">
+            <!-- Replace with your exact YouTube channel URL -->
+            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube – PyVerse ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="disclosure-box">
+        <strong>Affiliate Disclosure:</strong> Some links on this website are affiliate links. We may earn a small commission if you purchase through these links, at no additional cost to you.
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 PyVerse – Learn. Build. Innovate. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightweight Product Search Script -->
+  <script>
+    const searchInput = document.getElementById('productSearch');
+    const productCards = document.querySelectorAll('#allProductsGrid .product-card');
+    const noResults = document.getElementById('noResults');
+
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        const query = this.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        productCards.forEach(function (card) {
+          const text = card.textContent.toLowerCase();
+          if (text.includes(query)) {
+            card.style.display = 'flex';
+            visibleCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+      });
+    }
+  </script>
+
+</body>
+</html>
